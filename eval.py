@@ -21,6 +21,7 @@ async def main(compact):
             result = await run_one(q, compact)
         except Exception as e:
             print("CRASH:", type(e).__name__, str(e)[:200], "|", q[:50])
+            continue
 
         trace = result.trace
         row = {

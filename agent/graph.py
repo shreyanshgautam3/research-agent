@@ -5,7 +5,7 @@ Context policy (what is kept, summarised, or dropped):
 - Question + notes ---------> kept always (notes are the agent's real memory)
 - Raw fetched page text ----> dropped right after extraction (never stored in messages)
 - Search snippets ----------> kept unitl compaction, then dropped
-- Old reasoning/tool turns -> summarised into notes: once history gets long, it is replace by "question + notes"
+- Old reasoning/tool turns -> summarised into notes: once history gets long, it is replaced by "question + notes"
 - Failed tool calls --------> kept as one short line
 """
 
@@ -226,7 +226,7 @@ async def run_agent(question, session, tools, model=MAIN_MODEL,
         out = await asyncio.wait_for(
             graph.ainvoke(start, {"recursion_limit": 2 * max_steps + 10}), timeout)
     except (asyncio. TimeoutError, GraphRecursionError):
-        return RunResult(report=None, stop_reason="error", steps_cost=0, cost_usd=0.0, trace=[])
+        return RunResult(report=None, stop_reason="error", steps_used=0, cost_usd=0.0, trace=[])
     reason = out["stop_reason"]
     if reason == "completed" and not out["notes"]:
         reason = "no_sources"
